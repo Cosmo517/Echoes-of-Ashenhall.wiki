@@ -1,0 +1,1 @@
+This will detail how to create mods for Echoes of Ashenhall
