@@ -1,5 +1,4 @@
 # Creating the Mod Structure
-
 To start creating a mod, you must have the following folder structure. This is how the engine will parse your mod, find levels, find dialogue (referenced as "scenes"), dungeons, mobs, and your lua scripts. Below is an example of the format required.
 
 * The following file & folder names must be the same as the example:
@@ -68,54 +67,274 @@ The example above showcases how to create a transition to another scene, as well
 
 It is recommended that you prefix scene_id's, next_scene, and dungeon_id with the name of your mod, followed by a colon. for example `myMod:intro`. The engine will automatically add this prefix, but it is still good to add it. This will also allow you (in the future), to use or transition to another mods scenes.
 
-* Below is an explanation of the keys, the type, and if they are required or optional
-  * scene_id
-    * Required and unique
-    * type: string
-    * Used to denote and keep track of the scenes in your mod. The scene_id must be a unique value within your mods scene_ids.
-  * text
-    * Required
-    * type: string
-    * This is the dialogue that is displayed to the user before the choices are shown
-  * choices
-    * Required
-    * type: array
-    * At least one choice is needed in this array to move the scene forward. This is a list of all the possible choices the user may choose.
+## Main scene keys explained
 
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>scene_id</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>
+        Required and unique identifier for the scene.
+        Must be unique within the mod.
+      </td>
+    </tr>
+    <tr>
+      <td>text</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>
+        Dialogue shown to the user before choices are displayed.
+      </td>
+    </tr>
+    <tr>
+      <td>choices</td>
+      <td>Yes</td>
+      <td>array</td>
+      <td>
+        List of possible choices. At least one choice is required
+        to move the scene forward.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-* Below explains the what the keys in the "choices" key does.
-  * text
-    * Required
-    * type: string
-    * The text displayed for the choice
-  * action
-    * Required
-    * type: string
-    * This is what will occur when the choice is selected
+## Choices Keys Explained
 
-* Below explains what the keys in "action" do
-  * type
-    * Required
-    * type: string
-    * Used to tell the engine whether we are transition to a story or dungeon. 
-    * Valid values:
-      * story
-      * enter_dungeon
-  * next_scene
-    * Required for story choices
-    * type: string
-    * Gives the value of the scene_id we will be transitioning to.
-  * set_flags
-    * Optional
-    * type: dict
-    * Currently not implemented.
-    * Will be used to denote flags that the user has set off due to choosing this choice. This can then be later used for decision making, displaying certain choices, etc.
-  * dungeon_id
-    * Required for dungeon based choices.
-    * type: string
-    * Denotes the dungeon_id that the engine will transition to.
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>text</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>The text displayed for the choice.</td>
+    </tr>
+    <tr>
+      <td>action</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>Defines what occurs when the choice is selected.</td>
+    </tr>
+  </tbody>
+</table>
+
+## Action Keys Explained
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>
+        Determines the transition type.
+        Valid values: <code>story</code>, <code>enter_dungeon</code>
+      </td>
+    </tr>
+    <tr>
+      <td>next_scene</td>
+      <td>Story only</td>
+      <td>string</td>
+      <td>
+        The <code>scene_id</code> to transition to when using
+        a story-based action.
+      </td>
+    </tr>
+    <tr>
+      <td>set_flags</td>
+      <td>No</td>
+      <td>dict</td>
+      <td>
+        Not currently implemented.
+        Intended for setting flags used in future logic or branching.
+      </td>
+    </tr>
+    <tr>
+      <td>dungeon_id</td>
+      <td>Dungeon only</td>
+      <td>string</td>
+      <td>
+        The <code>dungeon_id</code> the engine transitions to
+        for dungeon-based actions.
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 # Creating your first dungeon
+Now it's time to create your first dungeon. Inside your mod folder, create a directory called `dungeons`. Inside the `dungeons` directory will be all your dungeons you will create. It is recommended (but not necessary) to create a folder for each dungeon. For the example, we will create a dungeon called `catacombs`. Inside your folder, create a JSON file with any name you want. For our example we will use `dungeon.json`.
+
+You should have the following structure:
+<pre>
+dungeons
+└─ catacombs
+   └─ dungeon.json
+</pre>
+
+The JSON is below:
+```json
+{
+    "id": "base:catacombs",
+    "name": "The Catacombs",
+    "size": [20, 20],
+    "mobs": { "base:spirit": 2 },
+
+    "exit": {
+        "type": "story",
+        "next_scene": "base:test_scene"
+    },
+
+    "generator": {
+        "type": "default"
+    }
+}
+```
+
+The tables below will explain what each key does, and if they are required, as well as their type
+## Main dungeon keys explained
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>id</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>
+        Required and unique identifier for the dungeon. Must be unique within the mod.
+      </td>
+    </tr>
+    <tr>
+      <td>name</td>
+      <td>No</td>
+      <td>string</td>
+      <td>
+        This text (currently not in use) will be used to give an intro to the dungeon, or be displayed while the user is exploring it.
+      </td>
+    </tr>
+    <tr>
+      <td>size</td>
+      <td>Yes</td>
+      <td>array</td>
+      <td>
+        Used to denote the length/height of the dungeon
+      </td>
+    </tr>
+    <tr>
+      <td>exit</td>
+      <td>Yes</td>
+      <td>dict</td>
+      <td>
+        This will denote what will happen when the user reaches the exit square within the dungeon.
+      </td>
+    </tr>
+    <tr>
+      <td>generator</td>
+      <td>Yes</td>
+      <td>dict</td>
+      <td>
+        This is used to define how the dungeon gets generated.
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Exit subkeys Explained
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>Used to tell the engine how to transition to the next scene or dungeon. Two values: <code>story</code> or <code>enter_dungeon</code></td>
+    </tr>
+    <tr>
+      <td>next_scene</td>
+      <td>Story only</td>
+      <td>string</td>
+      <td>Tells the engine what scene to transition to next</td>
+    </tr>
+    <tr>
+      <td>dungeon_id</td>
+      <td>Dungeon only</td>
+      <td>string</td>
+      <td>Tells the engine what dungeon to transition to next</td>
+    </tr>
+  </tbody>
+</table>
+
+## Action Keys Explained
+
+<table border="1" cellpadding="6" cellspacing="0">
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Required</th>
+      <th>Type</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>type</td>
+      <td>Yes</td>
+      <td>string</td>
+      <td>
+        Determines how the dungeon is generated. Either the default way implemented in the engine, or through user generation using the dungeon generation API.
+        Valid values: <code>default</code>, <code>lua</code>
+      </td>
+    </tr>
+    <tr>
+      <td>script</td>
+      <td>Lua generation only</td>
+      <td>string</td>
+      <td>
+        This defines the path to the script for dungeon generation if <code>type</code> is set to <code>lua</code>
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 # Scripting for your dungeon
 
