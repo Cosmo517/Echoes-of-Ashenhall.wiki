@@ -304,7 +304,7 @@ The tables below will explain what each key does, and if they are required, as w
   </tbody>
 </table>
 
-## Action Keys Explained
+## Generator Subkeys Explained
 
 <table border="1" cellpadding="6" cellspacing="0">
   <thead>
