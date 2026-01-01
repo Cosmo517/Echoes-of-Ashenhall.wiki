@@ -43,14 +43,12 @@ Let's add some JSON to our level now to allow the engine to parse it. Below is a
 ```json
 {
     "scene_id": "mod_name:intro",
-    "level": "1",
     "text": "Text that will display to the user before the choices appear",
     "choices": [
         {
             "text": "Continue Story",
             "action": {
                 "type": "story",
-                "next_level": "level_1",
                 "next_scene": "mod_name:test_scene",
                 "set_flags": { "scene_progress": true }
             }
@@ -75,10 +73,6 @@ It is recommended that you prefix scene_id's, next_scene, and dungeon_id with th
     * Required and unique
     * type: string
     * Used to denote and keep track of the scenes in your mod. The scene_id must be a unique value within your mods scene_ids.
-  * level
-    * Optional
-    * type: string
-    * Used to denote what "level" we are on. Currently optional as its not in use, but may be required in the future.
   * text
     * Required
     * type: string
@@ -101,11 +95,25 @@ It is recommended that you prefix scene_id's, next_scene, and dungeon_id with th
 
 * Below explains what the keys in "action" do
   * type
-    * 
-  * next_level
+    * Required
+    * type: string
+    * Used to tell the engine whether we are transition to a story or dungeon. 
+    * Valid values:
+      * story
+      * enter_dungeon
   * next_scene
+    * Required for story choices
+    * type: string
+    * Gives the value of the scene_id we will be transitioning to.
   * set_flags
+    * Optional
+    * type: dict
+    * Currently not implemented.
+    * Will be used to denote flags that the user has set off due to choosing this choice. This can then be later used for decision making, displaying certain choices, etc.
   * dungeon_id
+    * Required for dungeon based choices.
+    * type: string
+    * Denotes the dungeon_id that the engine will transition to.
 
 # Creating your first dungeon
 
