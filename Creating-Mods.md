@@ -1,5 +1,3 @@
-This will detail how to create mods for Echoes of Ashenhall!
-
 # Creating the Mod Structure
 
 To start creating a mod, you must have the following folder structure. This is how the engine will parse your mod, find levels, find dialogue (referenced as "scenes"), dungeons, mobs, and your lua scripts. Below is an example of the format required.
@@ -32,3 +30,15 @@ mod_name_here
       └─ level_2
          └─ end.json
 </pre>
+
+# Creating your first set of scenes
+
+# Creating your first dungeon
+
+# Scripting for your dungeon
+
+Feature is complete but lacks polish. Documentation will be provided once the feature is more polished.
+
+# Creating your first mob
+
+Feature is not yet complete. Documentation will be added once the feature is ready.
